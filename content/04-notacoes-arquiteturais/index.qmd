@@ -23,7 +23,11 @@ keywords: ["notacoes-arquiteturais", "modelo-4-mais-1", "c4-model", "diagrama-de
 
 ## Definição e Contextualização
 
-Notações arquiteturais são linguagens visuais, textuais ou formais utilizadas para representar, analisar e comunicar as decisões estruturais e comportamentais fundamentais de um sistema de software [@bass2021software]. Diferentemente de rascunhos informais compostos por caixas e setas sem significado definido, uma notação arquitetural estabelece um vocabulário compartilhado com semântica explícita, níveis de abstração bem delimitados e regras claras sobre o que cada elemento e cada relacionamento representam.
+Notações arquiteturais são linguagens padronizadas — visuais, textuais ou formais — usadas para representar e comunicar as principais decisões de estrutura e funcionamento de um sistema de software [@bass2021software].
+
+Diferentemente de rascunhos informais feitos apenas com "caixas e setas" sem padrão definido, uma notação arquitetural estabelece um vocabulário comum. Isso significa que cada símbolo, bloco ou conexão possui um significado claro, evitando interpretações ambíguas sobre o que cada parte do sistema faz e como elas se comunicam.
+
+Na prática, esse padrão facilita o alinhamento entre os diferentes stakeholders (partes interessadas no projeto): desenvolvedores conseguem entender como construir e integrar os módulos, enquanto gestores e clientes visualizam o funcionamento geral sem precisar dominar detalhes técnicos de código.
 
 Na engenharia de software contemporânea, sistemas complexos precisam ser compreendidos por múltiplos grupos de interessados (*stakeholders*), cada qual com preocupações distintas. Enquanto gestores de produto e patrocinadores executivos buscam entender as fronteiras do sistema, as integrações externas e o alinhamento com os objetivos de negócio, engenheiros de software precisam visualizar módulos, contratos de API e fluxos de dados, ao passo que engenheiros de infraestrutura e segurança avaliam topologias de rede, protocolos de transporte e políticas de isolamento [@rozanski2011software]. Tentar condensar todas essas dimensões em um único diagrama monolítico invariavelmente produz artefatos poluídos, ambíguos e difíceis de manter.
 
@@ -45,11 +49,11 @@ Proposto por Philippe Kruchten em 1995, o **Modelo de Visões 4+1** organiza a d
 %%| label: fig-modelo-4-mais-1
 %%| fig-cap: "Relação entre as quatro visões técnicas e os cenários integradores no Modelo 4+1."
 flowchart TD
-    VL["Visão Lógica\n(Abstrações e Domínio)"]
-    VD["Visão de Desenvolvimento\n(Módulos e Organização de Código)"]
-    VP["Visão de Processos\n(Concorrência e Execução)"]
-    VF["Visão Física\n(Topologia, Nós e Rede)"]
-    CEN["+1: Cenários\n(Casos de Uso Críticos)"]
+    VL["Visão Lógica<br/>(Abstrações e Domínio)"]
+    VD["Visão de Desenvolvimento<br/>(Módulos e Organização de Código)"]
+    VP["Visão de Processos<br/>(Concorrência e Execução)"]
+    VF["Visão Física<br/>(Topologia, Nós e Rede)"]
+    CEN["+1: Cenários<br/>(Casos de Uso Críticos)"]
 
     CEN <--> VL
     CEN <--> VD
@@ -61,7 +65,7 @@ flowchart TD
 
 ### O Modelo C4 de Simon Brown
 
-Criado por Simon Brown como uma resposta pragmática à complexidade excessiva de notações formais tradicionais, o **Modelo C4** adota a metáfora de mapas interativos com múltiplos níveis de zoom [@brown2018visualising]. Em vez de impor símbolos rígidos proprietários, o modelo define uma hierarquia clara de quatro níveis estáticos de abstração — **Contexto**, **Contêineres**, **Componentes** e **Código** — apoiados por diagramas complementares e regras rigorosas de rotulagem explícita (título, tipo de elemento, tecnologia e responsabilidade em cada caixa e seta) [@richards2020fundamentals]:
+Criado por Simon Brown como uma alternativa prática às notações formais mais complexas, o Modelo C4 funciona como um mapa interativo com diferentes níveis de zoom [@brown2018visualising]. Sem depender de símbolos rígidos, ele organiza a visualização do sistema em quatro níveis de detalhamento — Contexto, Contêineres, Componentes e Código —, exigindo que cada caixa e seta descreva claramente seu nome, tipo, tecnologia e responsabilidade [@richards2020fundamentals]:
 
 - **Nível 1 — Diagrama de Contexto do Sistema (*System Context*):** Apresenta a visão mais ampla possível, situando o sistema de software como uma caixa central cercada pelos seus usuários (*personas*) e pelos sistemas externos com os quais interage. É ideal para apresentações executivas e alinhamento inicial com stakeholders não técnicos.
 - **Nível 2 — Diagrama de Contêineres (*Containers*):** Amplia a caixa do sistema principal para revelar as unidades executáveis ou armazenamentos de dados implantáveis de forma independente, como aplicações web SPA, aplicativos móveis, APIs REST, microsserviços, filas de mensagens e bancos de dados. Note que, no C4, o termo "contêiner" refere-se a um limite de execução ou armazenamento lógico, não necessariamente ao Docker [@brown2018visualising].
@@ -72,7 +76,7 @@ Criado por Simon Brown como uma resposta pragmática à complexidade excessiva d
 %%| label: fig-c4-container-exemplo
 %%| fig-cap: "Exemplo de estrutura hierárquica inspirada no Nível 2 (Contêineres) do Modelo C4."
 flowchart LR
-    Usuario(("Médico / Triagem\n[Pessoa]"))
+    Usuario(("Médico / Triagem<br/>[Pessoa]"))
 
     subgraph SistemaClinico ["Sistema de Gestão Clínica [Sistema de Software]"]
         WebApp["Portal Web\n[Contêiner: React / TypeScript]"]
@@ -90,7 +94,7 @@ flowchart LR
 
 ### Diagramas de Componentes (UML)
 
-Enquanto o Modelo C4 prioriza a acessibilidade e a hierarquia de implantação, o **Diagrama de Componentes da UML (*Unified Modeling Language*)** oferece uma semântica estrutural rigorosa voltada à modularidade, encapsulamento e governança de contratos entre partes substituíveis de um sistema [@omg2017uml; @fowler2003uml]. Na UML 2.x, um componente representa uma unidade modular autocontida cuja implementação interna permanece oculta atrás de interfaces bem definidas.
+Enquanto o Modelo C4 prioriza a simplicidade visual e a visão de implantação, o Diagrama de Componentes da UML (Unified Modeling Language) oferece uma notação formal e padronizada para detalhar como um sistema é dividido em módulos independentes [@omg2017uml; @fowler2003uml]. Na UML 2.x, cada componente funciona como uma peça substituível baseada no encapsulamento — ou seja, seu código e funcionamento interno ficam ocultos, e toda comunicação acontece apenas por meio de interfaces bem definidas (contratos).
 
 Os elementos fundamentais dessa notação incluem:
 
@@ -149,9 +153,9 @@ A escolha entre o Modelo 4+1, o Modelo C4 e os Diagramas de Componentes UML não
 
 ### Armadilhas e Más Práticas Comuns
 
-- **Diagramas sem legenda ou sem declaração de tecnologia:** Apresentar caixas genéricas rotuladas apenas como "Serviço" ou "Backend" sem indicar protocolo de comunicação, formato de dados ou tecnologia de execução compromete a utilidade técnica do diagrama [@brown2018visualising].
-- **Mistura de níveis de abstração:** Representar um usuário final, um sistema externo de pagamentos e uma classe utilitária interna no mesmo diagrama gera ruído cognitivo e impede a leitura hierárquica da arquitetura.
-- **Documentação estática desvinculada do código (*Diagram Drift*):** Desenhar diagramas exaustivos de nível de código manualmente resulta em artefatos desatualizados poucas semanas após o início da implementação. Sempre que possível, adote ferramentas de *Architecture-as-Code* (como Structurizr, PlantUML ou Mermaid) versionadas junto ao repositório.
+- **Diagramas sem legenda ou sem especificação técnica (quando aplicável): Apresentar caixas genéricas rotuladas apenas como "Serviço" ou "Backend" — sem legenda ou sem indicar protocolos de comunicação e tecnologias de execução — pode comprometer a utilidade técnica do diagrama [@brown2018visualising]. A necessidade desse nível de detalhe depende do objetivo da representação: diagramas de contexto de alto nível dispensam especificações tecnológicas, enquanto visões de contêineres ou implantação exigem essas informações para orientar a equipe de desenvolvimento.
+- **Mistura de níveis de abstração: Representar um usuário final, um sistema externo de pagamentos e uma classe utilitária interna no mesmo diagrama dificulta a compreensão e prejudica a leitura hierárquica da arquitetura. O ideal é separar as visões por escopo e público-alvo, garantindo que cada diagrama responda a um nível específico de detalhe.
+- **Desatualização da documentação e uso de Architecture-as-Code: Evite criar diagramas excessivamente detalhados sobre partes instáveis do sistema, pois mudanças frequentes no código tornam a documentação obsoleta rapidamente. Para mitigar esse problema, recomenda-se adotar a abordagem de Architecture-as-Code (Arquitetura como Código), que consiste em definir e versionar os diagramas por meio de texto plano (como Mermaid, PlantUML ou Structurizr) junto ao código-fonte. Embora essas ferramentas facilitem a manutenção e a revisão em equipe, elas não garantem, por si sós, que os diagramas permaneçam atualizados sem disciplina no processo de desenvolvimento.
 
 ## Referências
 
