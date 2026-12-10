@@ -8,7 +8,6 @@ licenca: "CC BY-NC 4.0"
 autores:
   - nome: "Edson Cavalcante Valença"
     github: "EdsonCavalcanteValenca"
-  
 
 palavras_chave:
   - "notacoes-arquiteturais"
@@ -31,9 +30,9 @@ formatos:
     colab_url: "https://colab.research.google.com/github/IFPE-BeloJardim-ES/guia-arquitetura-de-software/blob/main/content/04-notacoes-arquiteturais/notebook.ipynb"
   audio_notebooklm:
     entregue: true
-    url: "https://github.com/IFPE-BeloJardim-ES/guia-arquitetura-de-software/blob/main/content/04-notacoes-arquiteturais/_trade-offs.md"
+    url: "https://github.com/IFPE-BeloJardim-ES/guia-arquitetura-de-software/blob/main/content/04-notacoes-arquiteturais/audio.mp3"
     transcricao: "Análise comparativa e trade-offs entre o Modelo 4+1, o Modelo C4 e Diagramas de Componentes UML."
-    gem_gemini:
+  gem_gemini:
     entregue: true
-    url: "https://github.com/IFPE-BeloJardim-ES/guia-arquitetura-de-software/blob/main/content/04-notacoes-arquiteturais/slides.qmd"
+    url: "https://gemini.google.com/gem/ID-DO-SEU-GEM"
     instrucoes: "Especialista em modelagem visual de arquitetura de software, visões 4+1, C4 Model e UML."
