@@ -97,10 +97,10 @@ flowchart TD
 %%| label: fig-slides-c4
 %%| fig-cap: "Representação de Contêineres e integrações no Modelo C4."
 flowchart LR
-    User(("Usuário\n[Pessoa]"))
-    SPA["Portal Web\n[React]"]
-    API["API Central\n[Node.js]"]
-    DB[("Banco de Dados\n[PostgreSQL]")]
+    User(("Usuário<br/>[Pessoa]"))
+    SPA["Portal Web<br/>[React]"]
+    API["API Central<br/>[Node.js]"]
+    DB[("Banco de Dados<br/>[PostgreSQL]")]
 
     User -->|"HTTPS"| SPA
     SPA -->|"JSON / REST"| API
